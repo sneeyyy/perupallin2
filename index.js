@@ -27,15 +27,6 @@ app.use(express.urlencoded({extended:false}))
 app.get('/', function(req, res){
   res.sendFile(__dirname + '/index.html')
 })
-app.post('/validar', function(req, res){
-  const datos=req.body;
-  console.log(datos);
-  let nombres=datos.nombres;
-  let celular=datos.celular;
-  let correo=datos.correo;
-  let mensaje=datos.mensaje;
-
-  let registrar= "INSERT INTO info (nombres, celular, correo, mensaje) VALUES ('"+nombres+"','"+celular+"','"+correo+"','"+mensaje+"')"
 conexion.query(registrar, function(error){
     if (error) {
         throw error;
