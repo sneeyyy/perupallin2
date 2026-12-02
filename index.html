@@ -108,7 +108,13 @@
         <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
     
         <script>
-            $("body, html").hide().fadeIn(3000);
+          $("body, html").hide().fadeIn(3000);
+        
+          document.querySelector("form").addEventListener("submit", function (e) {
+            e.preventDefault();          // evita que se envíe al servidor
+            alert("Datos enviados correctamente");
+            window.location.href = "/";  // vuelve a la página principal
+          });
         </script>
     </body>
 </html>
