@@ -2,3 +2,7 @@
     width: 400px;
     max-width: 100%;
 }
+.modal-backdrop {
+  --bs-backdrop-bg: #6c757d;
+  --bs-backdrop-opacity: 0.9;
+}
