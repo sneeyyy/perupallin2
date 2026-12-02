@@ -1,47 +1,15 @@
 const express = require('express');
+const app = express();
 
-const mysql=require("mysql2");
-const app = express()
 app.use("/css", express.static(__dirname + "/css"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/js", express.static(__dirname + "/js"));
 
-let conexion=mysql.createConnection({
-    /*
-    host:"localhost",
-    database:"viajes",
-    user:"root",
-    password:""
-    */
-   
-    host: process.env.MYSQLHOST,
-    port: process.env.MYSQLPORT,
-    database: process.env.MYSQLDATABASE,
-    user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
-});
-app.set("view engine", "ejs");
-app.use(express.json());
-app.use(express.urlencoded({extended:false}))
-
-app.get('/', function(req, res){
-  res.sendFile(__dirname + '/index.html')
-})
-conexion.query(registrar, function(error){
-    if (error) {
-        throw error;
-    }else{
-        //console.log("Datos almacenados correctamente");
-        res.send(`
-            <script>
-                alert("Datos enviados correctamente");
-                window.location.href="/";
-            </script>
-            `);
-    }
-});
+app.get('/', function (req, res) {
+  res.sendFile(__dirname + '/index.html');
 });
 
-app.listen(3000, () => {
-  console.log("Servidor creado en localhost");
-})
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log("Servidor creado en el puerto " + PORT);
+});
