@@ -111,8 +111,16 @@
         
           document.querySelector("form").addEventListener("submit", function (e) {
             e.preventDefault();
-            alert("Datos enviados correctamente");
-            window.location.href = "/";
+        
+            // oculta toda la página y deja solo el fondo de color
+            document.documentElement.style.background = "#17171c";
+            document.body.style.visibility = "hidden";
+        
+            // pequeña pausa para que el navegador pinte el fondo antes del alert
+            setTimeout(function () {
+              alert("Datos enviados correctamente");
+              window.location.href = "/";
+            }, 50);
           });
         </script>
     </body>
